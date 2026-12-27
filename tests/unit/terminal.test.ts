@@ -48,15 +48,15 @@ describe('runCommand', () => {
     ctx = {
       t: (key, params) => (params ? `${key}:${JSON.stringify(params)}` : key),
       projects: [
-        { id: 'trustr', name: 'TrustR', tags: ['Vue.js'] },
-        { id: 'lintra', name: 'Lintra', tags: ['Nest.js'] },
+        { id: 'trustr', name: 'TrustR', tags: ['Vue.js'], hasPage: true },
+        { id: 'lintra', name: 'Lintra', tags: ['Nest.js', 'EJS'], url: 'https://lintra.dev/', hasPage: false },
+        { id: 'offline', name: 'Offline', tags: ['PHP'], hasPage: false },
       ],
       skillGroups: [{ label: 'Backend', items: ['Laravel', 'Nest.js'] }],
       contact: { email: 'a@b.c', location: 'Cotonou', github: 'github.com/x' },
       print: (parts, tone) => printed.push({ text: flatten(parts), tone }),
       goto: vi.fn(),
       openProject: vi.fn(),
-      closeProject: vi.fn(),
       setLocale: vi.fn(),
       downloadCv: vi.fn(),
       move: vi.fn(),
@@ -80,20 +80,34 @@ describe('runCommand', () => {
   it('lists projects as clickable open commands and scrolls to them', () => {
     runCommand('projects', ctx)
     expect(printed.map(line => line.text)).toContain('01 TrustR')
-    expect(ctx.closeProject).toHaveBeenCalled()
     expect(ctx.goto).toHaveBeenCalledWith('projects')
   })
 
-  it('opens a project by name or number', () => {
-    runCommand('open Lintra', ctx)
+  it('opens the page of a project by name or number', () => {
+    runCommand('open TrustR', ctx)
     runCommand('open 1', ctx)
-    expect(ctx.openProject).toHaveBeenNthCalledWith(1, 'lintra')
-    expect(ctx.openProject).toHaveBeenNthCalledWith(2, 'trustr')
+    expect(ctx.openProject).toHaveBeenCalledTimes(2)
+    expect(ctx.openProject).toHaveBeenCalledWith('trustr')
+    expect(ctx.goto).not.toHaveBeenCalled()
+  })
+
+  it('shows a project without a page in the projects section, with its link', () => {
+    runCommand('open lintra', ctx)
+    expect(ctx.openProject).not.toHaveBeenCalled()
+    expect(ctx.goto).toHaveBeenCalledWith('projects')
+    expect(printed.slice(1).map(line => line.text)).toEqual(['Lintra: Nest.js, EJS', 'https://lintra.dev/'])
+  })
+
+  it('prints no link for a project that has none', () => {
+    runCommand('open offline', ctx)
+    expect(printed.slice(1).map(line => line.text)).toEqual(['Offline: PHP'])
+    expect(ctx.goto).toHaveBeenCalledWith('projects')
   })
 
   it('reports an unknown project', () => {
     runCommand('open nope', ctx)
     expect(ctx.openProject).not.toHaveBeenCalled()
+    expect(ctx.goto).not.toHaveBeenCalled()
     expect(printed.at(-1)?.text).toBe('terminal.notFound')
   })
 

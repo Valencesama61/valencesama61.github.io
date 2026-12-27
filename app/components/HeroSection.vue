@@ -1,26 +1,7 @@
 <script setup lang="ts">
-const { t } = useI18n()
+const localePath = useLocalePath()
 const { open } = useTerminalState()
 const cv = useCv()
-
-const phrases = computed(() => [1, 2, 3, 4].map(n => t(`hero.typed${n}`)))
-
-const frame = useTemplateRef<HTMLElement>('frame')
-
-onMounted(() => {
-  const node = frame.value
-  if (!node) return
-  // Hidden only once script runs, so the photo never stays invisible without JavaScript.
-  node.classList.add('reveal')
-  const observer = new IntersectionObserver(([entry]) => {
-    if (entry?.isIntersecting) {
-      node.classList.add('in')
-      observer.disconnect()
-    }
-  }, { threshold: 0.15 })
-  observer.observe(node)
-  onBeforeUnmount(() => observer.disconnect())
-})
 </script>
 
 <template>
@@ -31,21 +12,23 @@ onMounted(() => {
           $ whoami
         </p>
         <h1>
-          <span class="accent">Valence</span><br>Odounbourou<span class="cursor" aria-hidden="true" />
+          Valence<br><span class="nowrap">Odounbourou<span class="cursor" aria-hidden="true" /></span>
         </h1>
-        <p class="sr-only">
-          {{ $t('hero.sr') }}
+        <p class="intro">
+          {{ $t('hero.intro') }}
         </p>
-        <TypedText :phrases="phrases" />
         <div class="cta">
-          <a class="btn main" href="#projects">{{ $t('hero.seeProjects') }}</a>
+          <!-- Same aria-current reset as the section links in AppNav. -->
+          <NuxtLink class="btn main" :to="`${localePath('/')}#projects`" :aria-current="undefined">
+            {{ $t('hero.seeProjects') }}
+          </NuxtLink>
           <a class="btn" :href="cv.path" :download="cv.fileName">{{ $t('hero.downloadCv') }}</a>
           <button class="btn only-desktop" type="button" aria-controls="terminal" @click="open">
             {{ $t('hero.openTerminal') }}
           </button>
         </div>
       </div>
-      <div ref="frame" class="frame">
+      <div class="frame">
         <div class="bar">
           <i /><i /><i /><span>~/valence</span>
         </div>

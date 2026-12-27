@@ -11,6 +11,5 @@ export function useTerminalState() {
     corner,
     open: () => { isOpen.value = true },
     close: () => { isOpen.value = false },
-    toggle: () => { isOpen.value = !isOpen.value },
   }
 }

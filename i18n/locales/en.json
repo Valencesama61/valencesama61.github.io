@@ -1,9 +1,10 @@
 {
   "meta": {
-    "title": "Valence Odounbourou, full-stack developer in Cotonou",
-    "description": "Full-stack developer in Cotonou, Benin. APIs, payment systems and fintech: wallets, microcredit, bulk payouts. Discover my projects.",
-    "ogImageAlt": "Valence Odounbourou, full-stack developer in Cotonou",
-    "jobTitle": "Full-stack developer"
+    "title": "Valence Odounbourou, backend developer in Cotonou",
+    "description": "Backend developer in Cotonou, Benin. APIs for mass payments, microcredit and electronic wallets. Background in pure mathematics.",
+    "ogImageAlt": "Valence Odounbourou, backend developer in Cotonou",
+    "jobTitle": "Backend developer",
+    "projectTitle": "{name}, a case study by Valence Odounbourou"
   },
   "nav": {
     "sections": "Sections",
@@ -16,94 +17,76 @@
     "terminal": "terminal"
   },
   "hero": {
-    "sr": "Full-stack developer in fintech, passionate about code and design, based in Cotonou, Benin.",
+    "intro": "Backend developer with a background in mathematics, based in Cotonou, Benin.",
     "photoAlt": "Smiling portrait of Valence, wearing a checked shirt and a flat cap, in front of a light wall and a palm plant",
     "seeProjects": "See my projects",
     "downloadCv": "Download my CV",
-    "openTerminal": "Open the terminal",
-    "typed1": "Full-stack developer.",
-    "typed2": "Financial products in fintech.",
-    "typed3": "Passionate about code and design.",
-    "typed4": "Based in Cotonou, Benin."
+    "openTerminal": "Open the terminal"
   },
   "experience": {
-    "label": "01 / experience",
-    "title": "My experience, fintech in particular",
-    "role": "Full-stack developer · Fintech",
-    "badge": "Confidential projects",
-    "intro": "Working in different environments, fintech in particular, has taught me to deliver financial projects end to end. The most recent ones are confidential, so I can't detail them. Here are the areas I cover.",
-    "more": "And other financial use cases.",
-    "demandsTitle": "What these projects demand",
-    "demand1": "Accurate amounts and traceable operations",
-    "demand2": "Data and access security",
-    "demand3": "Production reliability",
-    "cards": {
-      "wallet": {
-        "title": "Wallet creation",
-        "text": "Design and delivery of electronic wallets for end users."
-      },
-      "subWallet": {
-        "title": "Sub-wallet management",
-        "text": "Splitting funds into sub-accounts attached to a main wallet."
-      },
-      "microcredit": {
-        "title": "Microcredit",
-        "text": "Flows to grant and follow up small loans."
-      },
-      "bulkPayout": {
-        "title": "Bulk payouts",
-        "text": "Grouped payments to many beneficiaries in a single operation."
-      }
-    },
-    "diagram": {
-      "alt": "Diagram: a main wallet feeds sub-wallets, which pay many beneficiaries.",
-      "main": "Main wallet",
-      "sub": "Sub-wallet",
-      "bulk": "Bulk payouts"
-    }
+    "title": "My experience",
+    "present": "present",
+    "results": "Results",
+    "details": "See the details",
+    "previous": "Previous experience",
+    "next": "Next experience",
+    "hide": "Hide the details",
+    "close": "Close"
   },
   "projects": {
-    "label": "02 / projects",
     "title": "What I've built",
-    "lead": "Click a project to see the details.",
-    "leadTerminal": " Or type \"open trustr\" in the terminal.",
+    "lead": "An open source project, freelance work and school projects. Some of the cards lead to a case study.",
+    "leadTerminal": " You can also type \"open egide\" in the terminal.",
     "back": "← All projects",
     "demo": "View the demo",
     "previous": "← Previous",
     "next": "Next →",
-    "open": "Open {name}",
     "items": {
-      "trustr": {
-        "description": "A review platform for digital products, to help people decide what to buy.",
-        "alt": "TrustR home page, a review platform"
+      "yowl": {
+        "description": "A review platform for digital products, to help people decide what to buy. I modelled the data and built the APIs, in a team of 3 to 4. Formerly TrustR.",
+        "alt": "Yowl home page under its former name, TrustR"
       },
       "showtime": {
-        "description": "Event ticketing: book tickets for festivals and save your favorite acts.",
+        "description": "Event ticketing: book festival tickets and save your favourite acts. I modelled the data and built the APIs, in a team of 3 to 4.",
         "alt": "ShowTime event list with dates, places and prices"
       },
       "ok2gether": {
-        "description": "Organized, secure co-parenting: parenting agreements, custody calendar and shared expenses.",
+        "description": "Organised, secure co-parenting: parenting agreements, custody calendar and shared expenses. I built the frontend, in a team of two.",
         "alt": "Ok2gether home page, a co-parenting app"
       },
-      "slowtime": {
-        "description": "Car wash slot booking in Montréal, with online payment.",
-        "alt": "Slowtime home page, car wash booking"
+      "hurryline": {
+        "description": "Car wash booking in Montréal, with a waiting queue and online payment. I designed the backend, in a team of three. Formerly Slowtime.",
+        "alt": "Hurryline home page under its former name, Slowtime"
       },
       "egide": {
         "description": "Open source npm package (MIT) that secures Node.js APIs: mandatory access control on every route, strict input validation with Zod, rate limiting, and an observe mode to tune limits on real traffic.",
-        "alt": "Overview of the Egide package: access rules, validation, rate limits."
+        "alt": "Overview of the Egide package: access rules, validation, rate limits"
       },
-      "trc": {
-        "description": "Teckbot Robotic Challenge: real-time follow-up of matches and schedule for an African inter-university robotics competition.",
-        "alt": "Home page of the Teckbot Robotic Challenge site with the match and university lists."
+      "tekbot": {
+        "description": "Real-time tracking of the matches and schedule of an African inter-university robotics competition. I worked on the backend and its WebSocket updates, in a team of 3 to 4.",
+        "alt": "Home page of the Tekbot Robotics Challenge site with the match and university lists"
       }
     },
-    "repo": "View the code"
+    "repo": "View the code",
+    "kinds": {
+      "school": "School project, EPITECH 2025",
+      "freelance": "Freelance work",
+      "openSource": "Open source"
+    },
+    "study": {
+      "read": "Read the case study",
+      "role": "My role",
+      "context": "Context",
+      "design": "Design",
+      "decisions": "Technical choices",
+      "challenges": "Challenges",
+      "result": "Result",
+      "limits": "Limits"
+    }
   },
   "skills": {
-    "label": "03 / skills",
-    "title": "My technical toolkit",
-    "lead": "Hover the cloud to spin it.",
+    "title": "Technical skills",
+    "lead": "What I use, and where I have used it.",
     "groups": {
       "frontend": "Frontend",
       "backend": "Backend",
@@ -112,19 +95,23 @@
     }
   },
   "about": {
-    "label": "04 / about",
-    "title": "Passionate about code and design",
-    "p1": "I love building modern, intuitive web and mobile experiences. My approach combines technical expertise with a designer's eye to create solutions that make a difference.",
-    "p2": "Every project is a chance to learn, innovate and push the limits of what's possible. I believe in the importance of detail and quality in everything I build.",
-    "years": "Years of experience",
-    "projects": "Completed projects"
+    "title": "From mathematics to backend",
+    "p1": "I have a degree in pure mathematics from the Faculty of Science and Technology in Natitingou. It gave me a taste for rigorous reasoning, which I apply to my backend work.",
+    "p2": "Since 2021, I have been tutoring secondary school students in mathematics. I bring the same standard to it: making abstract concepts simple.",
+    "p3": "In 2025-2026, I took the Full-Stack Developer certification at Coding Academy by EPITECH, in Cotonou. Outside work, I play chess."
   },
   "contact": {
-    "label": "05 / contact",
     "title": "Let's talk about your project",
     "lead": "A project, a question, an opportunity? Write to me.",
     "location": "Location",
     "writeMe": "Send an email"
+  },
+  "error": {
+    "notFound": "Page not found",
+    "notFoundText": "No page on this site matches this address. The link may be old or mistyped.",
+    "failed": "Something went wrong",
+    "failedText": "The page could not be displayed. You can reload it or go back to the home page.",
+    "home": "Back to the home page"
   },
   "footer": {
     "text": "Valence Odounbourou, {year}."
@@ -137,12 +124,12 @@
     "log": "Terminal output",
     "placeholder": "type help",
     "helpTitle": "Commands:",
-    "who": "Full-stack developer, Cotonou (Benin).",
-    "about": "Passionate about code and design.",
-    "experience1": "Fintech: confidential financial projects.",
-    "experience2": "wallets, sub-wallets, microcredit, bulk payouts...",
+    "who": "Backend developer, Cotonou (Benin).",
+    "about": "Pure mathematics degree, tutoring since 2021, chess.",
+    "experience1": "OPEN SI: APIs for mass payments and microcredit, electronic wallet.",
+    "experience2": "Also: Klarioo (CTO), Espoir Plus Technologie, freelance.",
     "projectsCount": "{count} projects:",
-    "notFound": "project not found. Try: open trustr",
+    "notFound": "project not found. Try: open egide",
     "opening": "Opening {name}...",
     "moved": "Terminal moved. The page adapts.",
     "moveUsage": "usage: move tl, tr, bl or br",
@@ -157,7 +144,7 @@
     "place": "place",
     "help": {
       "whoami": "who I am",
-      "experience": "my fintech experience",
+      "experience": "my experience",
       "projects": "my work",
       "open": "open a project",
       "skills": "skills",

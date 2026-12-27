@@ -17,3 +17,13 @@ export function findProjectIndex(query: string, items: readonly Named[]): number
   if (exact >= 0) return exact
   return items.findIndex(p => p.id.startsWith(q))
 }
+
+// Neighbours in a circular list. None when the item is alone or unknown.
+export function findNeighbours<T extends { id: string }>(id: string, items: readonly T[]): { previous?: T, next?: T } {
+  const index = items.findIndex(item => item.id === id)
+  if (index < 0 || items.length < 2) return {}
+  return {
+    previous: items[(index + items.length - 1) % items.length],
+    next: items[(index + 1) % items.length],
+  }
+}

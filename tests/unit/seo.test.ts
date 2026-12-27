@@ -1,22 +1,41 @@
 import { describe, expect, it } from 'vitest'
-import { buildPersonJsonLd, buildRobots, buildSitemap, pageUrl, yearsSince } from '../../shared/utils/seo'
+import { buildPersonJsonLd, buildRobots, buildSitemap, pageUrl, projectUrl } from '../../shared/utils/seo'
 
 const site = 'https://example.dev/'
 
 describe('pageUrl', () => {
-  it('maps French to the root and English to /en without a double slash', () => {
+  it('maps French to the root and English to /en/ without a double slash', () => {
     expect(pageUrl(site, 'fr')).toBe('https://example.dev/')
-    expect(pageUrl(site, 'en')).toBe('https://example.dev/en')
+    expect(pageUrl(site, 'en')).toBe('https://example.dev/en/')
+  })
+})
+
+describe('projectUrl', () => {
+  it('translates the path and ends with a slash', () => {
+    expect(projectUrl(site, 'fr', 'egide')).toBe('https://example.dev/projets/egide/')
+    expect(projectUrl(site, 'en', 'egide')).toBe('https://example.dev/en/projects/egide/')
   })
 })
 
 describe('buildSitemap', () => {
-  it('lists both pages with hreflang alternates', () => {
-    const xml = buildSitemap(site)
+  it('lists both home pages with hreflang alternates', () => {
+    const xml = buildSitemap(site, [])
     expect(xml).toContain('<loc>https://example.dev/</loc>')
-    expect(xml).toContain('<loc>https://example.dev/en</loc>')
+    expect(xml).toContain('<loc>https://example.dev/en/</loc>')
     expect(xml.match(/hreflang="fr"/g)).toHaveLength(2)
     expect(xml.match(/hreflang="en"/g)).toHaveLength(2)
+  })
+
+  it('adds the given projects in both languages, with a trailing slash on every URL', () => {
+    const xml = buildSitemap(site, ['egide'])
+    const urls = [...xml.matchAll(/<loc>(.*?)<\/loc>/g)].map(match => match[1])
+    expect(urls).toEqual([
+      'https://example.dev/',
+      'https://example.dev/en/',
+      'https://example.dev/projets/egide/',
+      'https://example.dev/en/projects/egide/',
+    ])
+    for (const [, href] of xml.matchAll(/href="(.*?)"/g)) expect(href).toMatch(/\/$/)
   })
 })
 
@@ -41,18 +60,7 @@ describe('buildPersonJsonLd', () => {
       skills: ['NestJS'],
     })
     expect(data['@type']).toBe('Person')
-    expect(data.url).toBe('https://example.dev/en')
+    expect(data.url).toBe('https://example.dev/en/')
     expect(data.sameAs).toEqual(['https://github.com/ada'])
-  })
-})
-
-describe('yearsSince', () => {
-  it('moves up on the first day of the year', () => {
-    expect(yearsSince(2022, 2026)).toBe(4)
-    expect(yearsSince(2022, 2027)).toBe(5)
-  })
-
-  it('never goes negative', () => {
-    expect(yearsSince(2030, 2026)).toBe(0)
   })
 })

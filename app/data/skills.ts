@@ -7,14 +7,8 @@ export interface SkillGroup {
 }
 
 export const skillGroups: readonly SkillGroup[] = [
-  { id: 'frontend', items: ['Vue.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML / CSS', 'Tailwind'] },
-  { id: 'backend', items: ['NestJS', 'Node.js', 'Laravel', 'Symfony', 'Spring Boot', 'PHP', 'REST APIs', 'OpenAPI', 'JWT / OAuth 2.0'] },
-  { id: 'data', items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Redis', 'BullMQ'] },
+  { id: 'backend', items: ['NestJS', 'Symfony', 'Spring Boot', 'Laravel', 'Node.js', 'PHP', 'REST APIs', 'OpenAPI', 'JWT / OAuth 2.0'] },
+  { id: 'data', items: ['PostgreSQL', 'MongoDB', 'MySQL', 'Redis', 'BullMQ'] },
+  { id: 'frontend', items: ['Vue.js', 'React.js', 'Next.js', 'TypeScript', 'JavaScript', 'HTML / CSS', 'Tailwind'] },
   { id: 'tools', items: ['Docker', 'GitHub Actions', 'Git / GitHub', 'Jest', 'PHPUnit', 'Postman', 'Figma'] },
-]
-
-// The cloud shows a selection only: the full list stays in the cards next to it.
-export const sphereWords: readonly string[] = [
-  'Vue.js', 'Next.js', 'TypeScript', 'Tailwind', 'NestJS', 'Node.js', 'Laravel', 'Symfony', 'Spring Boot',
-  'PHP', 'REST APIs', 'JWT / OAuth 2.0', 'PostgreSQL', 'MongoDB', 'Redis', 'Docker', 'GitHub Actions', 'Git / GitHub',
 ]
