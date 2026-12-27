@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "title": "Valence Odounbourou, full-stack developer in Cotonou",
+    "description": "Full-stack developer in Cotonou, Benin. APIs, payment systems and fintech: wallets, microcredit, bulk payouts. Discover my projects.",
+    "ogImageAlt": "Valence Odounbourou, full-stack developer in Cotonou",
+    "jobTitle": "Full-stack developer"
+  },
+  "nav": {
+    "sections": "Sections",
+    "language": "Language",
+    "experience": "experience",
+    "projects": "projects",
+    "skills": "skills",
+    "about": "about",
+    "contact": "contact",
+    "terminal": "terminal"
+  },
+  "hero": {
+    "sr": "Full-stack developer in fintech, passionate about code and design, based in Cotonou, Benin.",
+    "photoAlt": "Smiling portrait of Valence, wearing a checked shirt and a flat cap, in front of a light wall and a palm plant",
+    "seeProjects": "See my projects",
+    "downloadCv": "Download my CV",
+    "openTerminal": "Open the terminal",
+    "typed1": "Full-stack developer.",
+    "typed2": "Financial products in fintech.",
+    "typed3": "Passionate about code and design.",
+    "typed4": "Based in Cotonou, Benin."
+  },
+  "experience": {
+    "label": "01 / experience",
+    "title": "My experience, fintech in particular",
+    "role": "Full-stack developer · Fintech",
+    "badge": "Confidential projects",
+    "intro": "Working in different environments, fintech in particular, has taught me to deliver financial projects end to end. The most recent ones are confidential, so I can't detail them. Here are the areas I cover.",
+    "more": "And other financial use cases.",
+    "demandsTitle": "What these projects demand",
+    "demand1": "Accurate amounts and traceable operations",
+    "demand2": "Data and access security",
+    "demand3": "Production reliability",
+    "cards": {
+      "wallet": {
+        "title": "Wallet creation",
+        "text": "Design and delivery of electronic wallets for end users."
+      },
+      "subWallet": {
+        "title": "Sub-wallet management",
+        "text": "Splitting funds into sub-accounts attached to a main wallet."
+      },
+      "microcredit": {
+        "title": "Microcredit",
+        "text": "Flows to grant and follow up small loans."
+      },
+      "bulkPayout": {
+        "title": "Bulk payouts",
+        "text": "Grouped payments to many beneficiaries in a single operation."
+      }
+    },
+    "diagram": {
+      "alt": "Diagram: a main wallet feeds sub-wallets, which pay many beneficiaries.",
+      "main": "Main wallet",
+      "sub": "Sub-wallet",
+      "bulk": "Bulk payouts"
+    }
+  },
+  "projects": {
+    "label": "02 / projects",
+    "title": "What I've built",
+    "lead": "Click a project to see the details.",
+    "leadTerminal": " Or type \"open trustr\" in the terminal.",
+    "back": "← All projects",
+    "demo": "View the demo",
+    "previous": "← Previous",
+    "next": "Next →",
+    "open": "Open {name}",
+    "items": {
+      "trustr": {
+        "description": "A review platform for digital products, to help people decide what to buy.",
+        "alt": "TrustR home page, a review platform"
+      },
+      "showtime": {
+        "description": "Event ticketing: book tickets for festivals and save your favorite acts.",
+        "alt": "ShowTime event list with dates, places and prices"
+      },
+      "ok2gether": {
+        "description": "Organized, secure co-parenting: parenting agreements, custody calendar and shared expenses.",
+        "alt": "Ok2gether home page, a co-parenting app"
+      },
+      "slowtime": {
+        "description": "Car wash slot booking in Montréal, with online payment.",
+        "alt": "Slowtime home page, car wash booking"
+      },
+      "egide": {
+        "description": "Open source npm package (MIT) that secures Node.js APIs: mandatory access control on every route, strict input validation with Zod, rate limiting, and an observe mode to tune limits on real traffic.",
+        "alt": "Overview of the Egide package: access rules, validation, rate limits."
+      },
+      "trc": {
+        "description": "Teckbot Robotic Challenge: real-time follow-up of matches and schedule for an African inter-university robotics competition.",
+        "alt": "Home page of the Teckbot Robotic Challenge site with the match and university lists."
+      }
+    },
+    "repo": "View the code"
+  },
+  "skills": {
+    "label": "03 / skills",
+    "title": "My technical toolkit",
+    "lead": "Hover the cloud to spin it.",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "tools": "Tooling and delivery",
+      "data": "Data"
+    }
+  },
+  "about": {
+    "label": "04 / about",
+    "title": "Passionate about code and design",
+    "p1": "I love building modern, intuitive web and mobile experiences. My approach combines technical expertise with a designer's eye to create solutions that make a difference.",
+    "p2": "Every project is a chance to learn, innovate and push the limits of what's possible. I believe in the importance of detail and quality in everything I build.",
+    "years": "Years of experience",
+    "projects": "Completed projects"
+  },
+  "contact": {
+    "label": "05 / contact",
+    "title": "Let's talk about your project",
+    "lead": "A project, a question, an opportunity? Write to me.",
+    "location": "Location",
+    "writeMe": "Send an email"
+  },
+  "footer": {
+    "text": "Valence Odounbourou, {year}."
+  },
+  "terminal": {
+    "dragHint": "(drag to move)",
+    "close": "Close the terminal",
+    "small": "Shrink the window",
+    "big": "Enlarge the window",
+    "log": "Terminal output",
+    "placeholder": "type help",
+    "helpTitle": "Commands:",
+    "who": "Full-stack developer, Cotonou (Benin).",
+    "about": "Passionate about code and design.",
+    "experience1": "Fintech: confidential financial projects.",
+    "experience2": "wallets, sub-wallets, microcredit, bulk payouts...",
+    "projectsCount": "{count} projects:",
+    "notFound": "project not found. Try: open trustr",
+    "opening": "Opening {name}...",
+    "moved": "Terminal moved. The page adapts.",
+    "moveUsage": "usage: move tl, tr, bl or br",
+    "downloadingCv": "Downloading the CV...",
+    "langSet": "Language: English.",
+    "langUsage": "usage: lang fr or lang en",
+    "unknown": "command not found: {name}. Type help.",
+    "sudoPrompt": "[sudo] recruiter password: ********",
+    "sudoGranted": "Access granted. Good call.",
+    "sudoHint": "try: sudo hire valence",
+    "email": "email",
+    "place": "place",
+    "help": {
+      "whoami": "who I am",
+      "experience": "my fintech experience",
+      "projects": "my work",
+      "open": "open a project",
+      "skills": "skills",
+      "about": "my background",
+      "contact": "reach me",
+      "cv": "download my CV",
+      "lang": "switch language",
+      "move": "move (tl tr bl br)",
+      "clear": "clear",
+      "exit": "close"
+    }
+  }
+}

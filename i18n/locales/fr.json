@@ -1,0 +1,173 @@
+{
+  "meta": {
+    "title": "Valence Odounbourou, développeur full-stack à Cotonou",
+    "description": "Développeur full-stack à Cotonou, Bénin. APIs, systèmes de paiement et fintech : wallets, microcrédit, versements de masse. Découvrez mes projets.",
+    "ogImageAlt": "Valence Odounbourou, développeur full-stack à Cotonou",
+    "jobTitle": "Développeur full-stack"
+  },
+  "nav": {
+    "sections": "Sections",
+    "language": "Langue",
+    "experience": "expérience",
+    "projects": "projets",
+    "skills": "compétences",
+    "about": "à propos",
+    "contact": "contact",
+    "terminal": "terminal"
+  },
+  "hero": {
+    "sr": "Développeur full-stack en fintech, passionné par le code et le design, basé à Cotonou au Bénin.",
+    "photoAlt": "Portrait souriant de Valence, en chemise à carreaux et casquette, devant un mur clair et un palmier",
+    "seeProjects": "Voir mes projets",
+    "downloadCv": "Télécharger mon CV",
+    "openTerminal": "Ouvrir le terminal",
+    "typed1": "Développeur full-stack.",
+    "typed2": "Projets financiers en fintech.",
+    "typed3": "Passionné par le code et le design.",
+    "typed4": "Basé à Cotonou, Bénin."
+  },
+  "experience": {
+    "label": "01 / expérience",
+    "title": "Mon expérience, notamment en fintech",
+    "role": "Développeur full-stack · Fintech",
+    "badge": "Projets confidentiels",
+    "intro": "Mon expérience dans différents environnements, notamment en fintech, m'a permis de mener des projets financiers de bout en bout. Les plus récents sont confidentiels, je ne peux pas les détailler. Voici les domaines que je maîtrise.",
+    "more": "Et d'autres cas d'usage financiers.",
+    "demandsTitle": "Ce que ces projets exigent",
+    "demand1": "Exactitude des montants et traçabilité des opérations",
+    "demand2": "Sécurité des données et des accès",
+    "demand3": "Fiabilité en production",
+    "cards": {
+      "wallet": {
+        "title": "Création de wallets",
+        "text": "Conception et mise en place de portefeuilles électroniques pour les utilisateurs."
+      },
+      "subWallet": {
+        "title": "Gestion de sous-portefeuilles",
+        "text": "Répartition des fonds en sous-comptes rattachés à un portefeuille principal."
+      },
+      "microcredit": {
+        "title": "Microcrédit",
+        "text": "Parcours d'octroi et de suivi de petits prêts."
+      },
+      "bulkPayout": {
+        "title": "Versements de masse",
+        "text": "Paiements groupés vers de nombreux bénéficiaires en une seule opération."
+      }
+    },
+    "diagram": {
+      "alt": "Schéma: un wallet principal alimente des sous-portefeuilles, qui paient de nombreux bénéficiaires.",
+      "main": "Wallet principal",
+      "sub": "Sous-portefeuille",
+      "bulk": "Versements de masse"
+    }
+  },
+  "projects": {
+    "label": "02 / projets",
+    "title": "Ce que j'ai construit",
+    "lead": "Clique sur un projet pour voir le détail.",
+    "leadTerminal": " Ou tape « open trustr » dans le terminal.",
+    "back": "← Tous les projets",
+    "demo": "Voir la démo",
+    "previous": "← Précédent",
+    "next": "Suivant →",
+    "open": "Ouvrir {name}",
+    "items": {
+      "trustr": {
+        "description": "Une plateforme d'appréciation des produits digitaux pour aider dans la prise de décision d'achat.",
+        "alt": "Page d'accueil de TrustR, plateforme d'avis"
+      },
+      "showtime": {
+        "description": "Billetterie d'évènements: réservez vos tickets pour divers festivals et mettez vos groupes préférés en favoris.",
+        "alt": "Liste d'évènements de ShowTime avec dates, lieux et prix"
+      },
+      "ok2gether": {
+        "description": "Coparentalité organisée et sécurisée: accords parentaux, calendrier de garde et partage des frais.",
+        "alt": "Page d'accueil de Ok2gether, application de coparentalité"
+      },
+      "slowtime": {
+        "description": "Réservation de créneaux de lavage auto à Montréal, avec paiement en ligne.",
+        "alt": "Page d'accueil de Slowtime, réservation de lavage auto"
+      },
+      "egide": {
+        "description": "Package npm open source (licence MIT) qui sécurise les APIs Node.js : contrôle d'accès obligatoire sur chaque route, validation stricte des entrées avec Zod, limitation de débit, et un mode observation pour régler les limites sur du trafic réel.",
+        "alt": "Présentation du package Egide : règles d'accès, validation, limites de débit."
+      },
+      "trc": {
+        "description": "Teckbot Robotic Challenge : suivi en temps réel des matchs et du programme d'une compétition de robotique interuniversitaire africaine.",
+        "alt": "Page d'accueil du site Teckbot Robotic Challenge avec la liste des matchs et des universités."
+      }
+    },
+    "repo": "Voir le code"
+  },
+  "skills": {
+    "label": "03 / compétences",
+    "title": "Mon arsenal technique",
+    "lead": "Survole le nuage pour le faire tourner.",
+    "groups": {
+      "frontend": "Frontend",
+      "backend": "Backend",
+      "tools": "Outils et déploiement",
+      "data": "Données"
+    }
+  },
+  "about": {
+    "label": "04 / à propos",
+    "title": "Passionné par le code et le design",
+    "p1": "Je suis passionné par la création d'expériences web ou mobile modernes et intuitives. Mon approche combine expertise technique et sensibilité design pour créer des solutions qui font la différence.",
+    "p2": "Chaque projet est une opportunité d'apprendre, d'innover et de repousser les limites du possible. Je crois en l'importance du détail et de la qualité dans tout ce que je crée.",
+    "years": "Années d'expérience",
+    "projects": "Projets complétés"
+  },
+  "contact": {
+    "label": "05 / contact",
+    "title": "Discutons de votre projet",
+    "lead": "Un projet, une question, une opportunité? Écris-moi.",
+    "location": "Localisation",
+    "writeMe": "Écrire un email"
+  },
+  "footer": {
+    "text": "Valence Odounbourou, {year}."
+  },
+  "terminal": {
+    "dragHint": "(glisse pour déplacer)",
+    "close": "Fermer le terminal",
+    "small": "Réduire la fenêtre",
+    "big": "Agrandir la fenêtre",
+    "log": "Sortie du terminal",
+    "placeholder": "tape help",
+    "helpTitle": "Commandes:",
+    "who": "Développeur full-stack, Cotonou (Bénin).",
+    "about": "Passionné par le code et le design.",
+    "experience1": "Fintech: projets financiers confidentiels.",
+    "experience2": "wallets, sous-portefeuilles, microcrédit, versements de masse...",
+    "projectsCount": "{count} projets:",
+    "notFound": "projet introuvable. Essaie: open trustr",
+    "opening": "Ouverture de {name}...",
+    "moved": "Terminal déplacé. La page s'adapte.",
+    "moveUsage": "usage: move tl, tr, bl ou br",
+    "downloadingCv": "Téléchargement du CV...",
+    "langSet": "Langue: français.",
+    "langUsage": "usage: lang fr ou lang en",
+    "unknown": "commande introuvable: {name}. Tape help.",
+    "sudoPrompt": "[sudo] mot de passe du recruteur: ********",
+    "sudoGranted": "Accès accordé. Bonne décision.",
+    "sudoHint": "essaie: sudo hire valence",
+    "email": "email",
+    "place": "lieu",
+    "help": {
+      "whoami": "qui je suis",
+      "experience": "mon expérience en fintech",
+      "projects": "mes réalisations",
+      "open": "ouvrir un projet",
+      "skills": "compétences",
+      "about": "mon parcours",
+      "contact": "me joindre",
+      "cv": "télécharger mon CV",
+      "lang": "changer de langue",
+      "move": "déplacer (tl tr bl br)",
+      "clear": "vider",
+      "exit": "fermer"
+    }
+  }
+}
