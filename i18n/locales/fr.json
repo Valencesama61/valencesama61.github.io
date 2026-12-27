@@ -1,9 +1,10 @@
 {
   "meta": {
-    "title": "Valence Odounbourou, développeur full-stack à Cotonou",
-    "description": "Développeur full-stack à Cotonou, Bénin. APIs, systèmes de paiement et fintech : wallets, microcrédit, versements de masse. Découvrez mes projets.",
-    "ogImageAlt": "Valence Odounbourou, développeur full-stack à Cotonou",
-    "jobTitle": "Développeur full-stack"
+    "title": "Valence Odounbourou, développeur backend à Cotonou",
+    "description": "Développeur backend à Cotonou, Bénin. APIs de paiement de masse, de microcrédit et de portefeuille électronique. Formation en mathématiques fondamentales.",
+    "ogImageAlt": "Valence Odounbourou, développeur backend à Cotonou",
+    "jobTitle": "Développeur backend",
+    "projectTitle": "{name}, étude de cas par Valence Odounbourou"
   },
   "nav": {
     "sections": "Sections",
@@ -16,94 +17,76 @@
     "terminal": "terminal"
   },
   "hero": {
-    "sr": "Développeur full-stack en fintech, passionné par le code et le design, basé à Cotonou au Bénin.",
+    "intro": "Développeur backend de formation mathématique, basé à Cotonou au Bénin.",
     "photoAlt": "Portrait souriant de Valence, en chemise à carreaux et casquette, devant un mur clair et un palmier",
     "seeProjects": "Voir mes projets",
     "downloadCv": "Télécharger mon CV",
-    "openTerminal": "Ouvrir le terminal",
-    "typed1": "Développeur full-stack.",
-    "typed2": "Projets financiers en fintech.",
-    "typed3": "Passionné par le code et le design.",
-    "typed4": "Basé à Cotonou, Bénin."
+    "openTerminal": "Ouvrir le terminal"
   },
   "experience": {
-    "label": "01 / expérience",
-    "title": "Mon expérience, notamment en fintech",
-    "role": "Développeur full-stack · Fintech",
-    "badge": "Projets confidentiels",
-    "intro": "Mon expérience dans différents environnements, notamment en fintech, m'a permis de mener des projets financiers de bout en bout. Les plus récents sont confidentiels, je ne peux pas les détailler. Voici les domaines que je maîtrise.",
-    "more": "Et d'autres cas d'usage financiers.",
-    "demandsTitle": "Ce que ces projets exigent",
-    "demand1": "Exactitude des montants et traçabilité des opérations",
-    "demand2": "Sécurité des données et des accès",
-    "demand3": "Fiabilité en production",
-    "cards": {
-      "wallet": {
-        "title": "Création de wallets",
-        "text": "Conception et mise en place de portefeuilles électroniques pour les utilisateurs."
-      },
-      "subWallet": {
-        "title": "Gestion de sous-portefeuilles",
-        "text": "Répartition des fonds en sous-comptes rattachés à un portefeuille principal."
-      },
-      "microcredit": {
-        "title": "Microcrédit",
-        "text": "Parcours d'octroi et de suivi de petits prêts."
-      },
-      "bulkPayout": {
-        "title": "Versements de masse",
-        "text": "Paiements groupés vers de nombreux bénéficiaires en une seule opération."
-      }
-    },
-    "diagram": {
-      "alt": "Schéma: un wallet principal alimente des sous-portefeuilles, qui paient de nombreux bénéficiaires.",
-      "main": "Wallet principal",
-      "sub": "Sous-portefeuille",
-      "bulk": "Versements de masse"
-    }
+    "title": "Mon expérience",
+    "present": "aujourd'hui",
+    "results": "Résultats",
+    "details": "Voir le détail",
+    "previous": "Expérience précédente",
+    "next": "Expérience suivante",
+    "hide": "Masquer le détail",
+    "close": "Fermer"
   },
   "projects": {
-    "label": "02 / projets",
     "title": "Ce que j'ai construit",
-    "lead": "Clique sur un projet pour voir le détail.",
-    "leadTerminal": " Ou tape « open trustr » dans le terminal.",
+    "lead": "Un projet open source, des missions freelance et des projets d'école. Certaines cartes mènent à une étude de cas.",
+    "leadTerminal": " Vous pouvez aussi taper « open egide » dans le terminal.",
     "back": "← Tous les projets",
     "demo": "Voir la démo",
     "previous": "← Précédent",
     "next": "Suivant →",
-    "open": "Ouvrir {name}",
     "items": {
-      "trustr": {
-        "description": "Une plateforme d'appréciation des produits digitaux pour aider dans la prise de décision d'achat.",
-        "alt": "Page d'accueil de TrustR, plateforme d'avis"
+      "yowl": {
+        "description": "Plateforme d'avis sur les produits digitaux, pour aider à décider d'un achat. J'ai modélisé les données et développé les APIs, dans une équipe de 3 à 4 personnes. Anciennement TrustR.",
+        "alt": "Page d'accueil de Yowl sous son ancien nom, TrustR"
       },
       "showtime": {
-        "description": "Billetterie d'évènements: réservez vos tickets pour divers festivals et mettez vos groupes préférés en favoris.",
+        "description": "Billetterie d'évènements : on y réserve ses tickets de festival et on garde ses groupes préférés en favoris. J'ai modélisé les données et développé les APIs, dans une équipe de 3 à 4 personnes.",
         "alt": "Liste d'évènements de ShowTime avec dates, lieux et prix"
       },
       "ok2gether": {
-        "description": "Coparentalité organisée et sécurisée: accords parentaux, calendrier de garde et partage des frais.",
+        "description": "Coparentalité organisée et sécurisée : accords parentaux, calendrier de garde et partage des frais. J'ai développé le frontend, dans une équipe de deux.",
         "alt": "Page d'accueil de Ok2gether, application de coparentalité"
       },
-      "slowtime": {
-        "description": "Réservation de créneaux de lavage auto à Montréal, avec paiement en ligne.",
-        "alt": "Page d'accueil de Slowtime, réservation de lavage auto"
+      "hurryline": {
+        "description": "Réservation de lavage auto à Montréal, avec file d'attente et paiement en ligne. J'ai conçu le backend, dans une équipe de trois. Anciennement Slowtime.",
+        "alt": "Page d'accueil de Hurryline sous son ancien nom, Slowtime"
       },
       "egide": {
-        "description": "Package npm open source (licence MIT) qui sécurise les APIs Node.js : contrôle d'accès obligatoire sur chaque route, validation stricte des entrées avec Zod, limitation de débit, et un mode observation pour régler les limites sur du trafic réel.",
-        "alt": "Présentation du package Egide : règles d'accès, validation, limites de débit."
+        "description": "Package npm open source (licence MIT) qui sécurise les APIs Node.js : contrôle d'accès obligatoire sur chaque route, validation stricte des entrées avec Zod, limitation de débit, et un mode observation pour régler les limites sur du trafic réel.",
+        "alt": "Présentation du package Egide : règles d'accès, validation, limites de débit"
       },
-      "trc": {
-        "description": "Teckbot Robotic Challenge : suivi en temps réel des matchs et du programme d'une compétition de robotique interuniversitaire africaine.",
-        "alt": "Page d'accueil du site Teckbot Robotic Challenge avec la liste des matchs et des universités."
+      "tekbot": {
+        "description": "Suivi en temps réel des matchs et du programme d'une compétition de robotique interuniversitaire africaine. J'étais au backend, chargé du temps réel par WebSocket, dans une équipe de 3 à 4 personnes.",
+        "alt": "Page d'accueil du site Tekbot Robotics Challenge avec la liste des matchs et des universités"
       }
     },
-    "repo": "Voir le code"
+    "repo": "Voir le code",
+    "kinds": {
+      "school": "Projet d'école, EPITECH 2025",
+      "freelance": "Mission freelance",
+      "openSource": "Open source"
+    },
+    "study": {
+      "read": "Lire l'étude de cas",
+      "role": "Mon rôle",
+      "context": "Contexte",
+      "design": "Conception",
+      "decisions": "Choix techniques",
+      "challenges": "Difficultés",
+      "result": "Résultat",
+      "limits": "Limites"
+    }
   },
   "skills": {
-    "label": "03 / compétences",
-    "title": "Mon arsenal technique",
-    "lead": "Survole le nuage pour le faire tourner.",
+    "title": "Compétences techniques",
+    "lead": "Ce que j'utilise, et où je m'en suis servi.",
     "groups": {
       "frontend": "Frontend",
       "backend": "Backend",
@@ -112,52 +95,56 @@
     }
   },
   "about": {
-    "label": "04 / à propos",
-    "title": "Passionné par le code et le design",
-    "p1": "Je suis passionné par la création d'expériences web ou mobile modernes et intuitives. Mon approche combine expertise technique et sensibilité design pour créer des solutions qui font la différence.",
-    "p2": "Chaque projet est une opportunité d'apprendre, d'innover et de repousser les limites du possible. Je crois en l'importance du détail et de la qualité dans tout ce que je crée.",
-    "years": "Années d'expérience",
-    "projects": "Projets complétés"
+    "title": "Des mathématiques au backend",
+    "p1": "J'ai une licence de mathématiques fondamentales de la Faculté des Sciences et Techniques de Natitingou. J'en garde le goût du raisonnement rigoureux, que j'applique à mes développements backend.",
+    "p2": "Depuis 2021, je donne des cours de soutien en mathématiques à des élèves de la 6e à la terminale. J'y mets la même exigence : rendre simples des notions abstraites.",
+    "p3": "En 2025-2026, j'ai suivi la certification Développeur Full-Stack de la Coding Academy by EPITECH, à Cotonou. En dehors du travail, je joue aux échecs."
   },
   "contact": {
-    "label": "05 / contact",
     "title": "Discutons de votre projet",
-    "lead": "Un projet, une question, une opportunité? Écris-moi.",
+    "lead": "Un projet, une question, une opportunité ? Écrivez-moi.",
     "location": "Localisation",
     "writeMe": "Écrire un email"
+  },
+  "error": {
+    "notFound": "Page introuvable",
+    "notFoundText": "Cette adresse ne correspond à aucune page du site. Le lien est peut-être ancien ou mal recopié.",
+    "failed": "Une erreur est survenue",
+    "failedText": "La page n'a pas pu s'afficher. Vous pouvez la recharger ou revenir à l'accueil.",
+    "home": "Retour à l'accueil"
   },
   "footer": {
     "text": "Valence Odounbourou, {year}."
   },
   "terminal": {
-    "dragHint": "(glisse pour déplacer)",
+    "dragHint": "(glissez pour déplacer)",
     "close": "Fermer le terminal",
     "small": "Réduire la fenêtre",
     "big": "Agrandir la fenêtre",
     "log": "Sortie du terminal",
-    "placeholder": "tape help",
+    "placeholder": "tapez help",
     "helpTitle": "Commandes:",
-    "who": "Développeur full-stack, Cotonou (Bénin).",
-    "about": "Passionné par le code et le design.",
-    "experience1": "Fintech: projets financiers confidentiels.",
-    "experience2": "wallets, sous-portefeuilles, microcrédit, versements de masse...",
+    "who": "Développeur backend, Cotonou (Bénin).",
+    "about": "Licence de mathématiques fondamentales, cours de soutien depuis 2021, échecs.",
+    "experience1": "OPEN SI : APIs de paiement de masse, de microcrédit et portefeuille électronique.",
+    "experience2": "Aussi : Klarioo (CTO), Espoir Plus Technologie, freelance.",
     "projectsCount": "{count} projets:",
-    "notFound": "projet introuvable. Essaie: open trustr",
+    "notFound": "projet introuvable. Essayez : open egide",
     "opening": "Ouverture de {name}...",
     "moved": "Terminal déplacé. La page s'adapte.",
     "moveUsage": "usage: move tl, tr, bl ou br",
     "downloadingCv": "Téléchargement du CV...",
     "langSet": "Langue: français.",
     "langUsage": "usage: lang fr ou lang en",
-    "unknown": "commande introuvable: {name}. Tape help.",
+    "unknown": "commande introuvable : {name}. Tapez help.",
     "sudoPrompt": "[sudo] mot de passe du recruteur: ********",
     "sudoGranted": "Accès accordé. Bonne décision.",
-    "sudoHint": "essaie: sudo hire valence",
+    "sudoHint": "essayez : sudo hire valence",
     "email": "email",
     "place": "lieu",
     "help": {
       "whoami": "qui je suis",
-      "experience": "mon expérience en fintech",
+      "experience": "mon expérience",
       "projects": "mes réalisations",
       "open": "ouvrir un projet",
       "skills": "compétences",

@@ -9,7 +9,7 @@ const HELP_ENTRIES: readonly (readonly [command: string, key: string])[] = [
   ['whoami', 'whoami'],
   ['experience', 'experience'],
   ['projects', 'projects'],
-  ['open trustr', 'open'],
+  ['open egide', 'open'],
   ['skills', 'skills'],
   ['about', 'about'],
   ['contact', 'contact'],
@@ -23,7 +23,6 @@ const HELP_ENTRIES: readonly (readonly [command: string, key: string])[] = [
 const COFFEE = '    ( (\n     ) )\n  .______.\n  |      |]\n  \\      /\n   `----\''
 
 function listProjects(_args: string[], ctx: TerminalContext) {
-  ctx.closeProject()
   ctx.print(ctx.t('terminal.projectsCount', { count: ctx.projects.length }), 'muted')
   ctx.projects.forEach((project, index) => {
     ctx.print([`${String(index + 1).padStart(2, '0')} `, { label: project.name, command: `open ${project.id}` }])
@@ -48,7 +47,6 @@ const handlers: Record<string, Handler> = {
   whoami(_args, ctx) {
     ctx.print('Valence Odounbourou')
     ctx.print(ctx.t('terminal.who'), 'muted')
-    ctx.closeProject()
     ctx.goto('top')
   },
   experience(_args, ctx) {
@@ -69,8 +67,14 @@ const handlers: Record<string, Handler> = {
       ctx.print(ctx.t('terminal.notFound'), 'muted')
       return
     }
-    ctx.print(ctx.t('terminal.opening', { name: project.name }), 'muted')
-    ctx.openProject(project.id)
+    if (project.hasPage) {
+      ctx.print(ctx.t('terminal.opening', { name: project.name }), 'muted')
+      ctx.openProject(project.id)
+      return
+    }
+    ctx.print(`${project.name}: ${project.tags.join(', ')}`)
+    if (project.url) ctx.print([{ label: project.url, href: project.url }])
+    ctx.goto('projects')
   },
   skills(_args, ctx) {
     for (const group of ctx.skillGroups) {

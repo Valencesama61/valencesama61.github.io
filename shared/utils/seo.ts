@@ -1,13 +1,23 @@
 export type SeoLocale = 'fr' | 'en'
 
-const PATHS: Record<SeoLocale, string> = { fr: '/', en: '/en' }
+// Trailing slashes everywhere: GitHub Pages redirects to them, and these URLs must not redirect.
+const HOME_PATHS: Record<SeoLocale, string> = { fr: '/', en: '/en/' }
+const PROJECT_PATHS: Record<SeoLocale, string> = { fr: '/projets/', en: '/en/projects/' }
 
 function trimSlash(url: string) {
   return url.replace(/\/+$/, '')
 }
 
 export function pageUrl(siteUrl: string, locale: SeoLocale) {
-  return `${trimSlash(siteUrl)}${PATHS[locale]}`
+  return `${trimSlash(siteUrl)}${HOME_PATHS[locale]}`
+}
+
+export function projectPath(locale: SeoLocale, id: string) {
+  return `${PROJECT_PATHS[locale]}${id}/`
+}
+
+export function projectUrl(siteUrl: string, locale: SeoLocale, id: string) {
+  return `${trimSlash(siteUrl)}${projectPath(locale, id)}`
 }
 
 export function buildRobots(siteUrl: string) {
@@ -15,13 +25,18 @@ export function buildRobots(siteUrl: string) {
 }
 
 // Each page lists both languages, so search engines serve the right one.
-export function buildSitemap(siteUrl: string) {
-  const alternates = (Object.keys(PATHS) as SeoLocale[])
-    .map(locale => `    <xhtml:link rel="alternate" hreflang="${locale}" href="${pageUrl(siteUrl, locale)}"/>`)
+function sitemapEntries(urls: Record<SeoLocale, string>) {
+  const alternates = Object.entries(urls)
+    .map(([locale, url]) => `    <xhtml:link rel="alternate" hreflang="${locale}" href="${url}"/>`)
     .join('\n')
-  const entries = (Object.keys(PATHS) as SeoLocale[])
-    .map(locale => `  <url>\n    <loc>${pageUrl(siteUrl, locale)}</loc>\n${alternates}\n  </url>`)
-    .join('\n')
+  return Object.values(urls).map(url => `  <url>\n    <loc>${url}</loc>\n${alternates}\n  </url>`)
+}
+
+export function buildSitemap(siteUrl: string, projectIds: readonly string[]) {
+  const entries = [
+    { fr: pageUrl(siteUrl, 'fr'), en: pageUrl(siteUrl, 'en') },
+    ...projectIds.map(id => ({ fr: projectUrl(siteUrl, 'fr', id), en: projectUrl(siteUrl, 'en', id) })),
+  ].flatMap(sitemapEntries).join('\n')
 
   return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entries}\n</urlset>\n`
 }
@@ -52,9 +67,4 @@ export function buildPersonJsonLd(input: PersonInput) {
     'sameAs': input.sameAs,
     'knowsAbout': input.skills,
   }
-}
-
-// Whole years of practice, counted by calendar year so the figure moves on 1 January.
-export function yearsSince(startYear: number, currentYear: number) {
-  return Math.max(0, currentYear - startYear)
 }

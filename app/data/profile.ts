@@ -9,7 +9,4 @@ export const profile = {
     fr: { path: '/cv/valence_odounbourou_cv_fr.pdf', fileName: 'CV_Valence_Odounbourou_FR.pdf' },
     en: { path: '/cv/valence_odounbourou_cv_en.pdf', fileName: 'CV_Valence_Odounbourou_EN.pdf' },
   },
-  // Four years of practice in 2026 (CV); the page adds one every January.
-  careerStartYear: 2022,
-  completedProjects: 7,
 } as const

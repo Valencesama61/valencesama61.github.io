@@ -56,6 +56,14 @@ describe('content data', () => {
     expect(new Set(projects.map(p => p.id)).size).toBe(projects.length)
   })
 
+  it('has a label for every project kind in both languages', () => {
+    for (const { kind } of projects) {
+      if (!kind) continue
+      expect(frFlat[`projects.kinds.${kind}`], kind).toBeTruthy()
+      expect(enFlat[`projects.kinds.${kind}`], kind).toBeTruthy()
+    }
+  })
+
   it('has a label for every skill group in both languages', () => {
     for (const group of skillGroups) {
       expect(frFlat[`skills.groups.${group.id}`], group.id).toBeTruthy()

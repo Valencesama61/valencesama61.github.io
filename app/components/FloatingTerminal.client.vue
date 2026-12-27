@@ -16,20 +16,21 @@ interface LogEntry {
 }
 
 const QUICK_COMMANDS = ['help', 'experience', 'projects', 'skills', 'contact', 'cv']
-const AUTO_OPEN_DELAY_MS = 900
+const SCROLL_SETTLE_MS = 120
+const NAV_HEIGHT_PX = 64
 
 const { t, setLocale } = useI18n()
 const { isOpen, size, corner, open, close } = useTerminalState()
-const { select, clear: clearProject } = useProjectSelection()
+const localePath = useLocalePath()
 const { celebrate } = useConfetti()
 const { goTo } = useSectionScroll()
-const reduced = useReducedMotion()
 const mobile = useIsMobile()
 const cv = useCv()
 
 const term = useTemplateRef<HTMLElement>('term')
 const log = useTemplateRef<HTMLElement>('log')
 const input = useTemplateRef<HTMLInputElement>('input')
+const launcher = useTemplateRef<HTMLButtonElement>('launcher')
 
 const entries = ref<LogEntry[]>([])
 const value = ref('')
@@ -46,6 +47,7 @@ const style = computed(() => ({
   height: `${rect.value.height}px`,
 }))
 
+let opener: Element | null = null
 let nextId = 0
 const history: string[] = []
 let historyIndex = 0
@@ -66,16 +68,14 @@ function downloadCv() {
 
 const context = computed<TerminalContext>(() => ({
   t: (key, params) => t(key, params ?? {}),
-  projects: projects.map(({ id, name, tags }) => ({ id, name, tags })),
+  projects: projects.map(({ id, name, tags, demo, repo, caseStudy }) => ({ id, name, tags, url: demo ?? repo, hasPage: caseStudy === true })),
   skillGroups: skillGroups.map(group => ({ label: t(`skills.groups.${group.id}`), items: group.items })),
   contact: { email: profile.email, location: profile.location, github: profile.github },
   print,
   goto: goTo,
   openProject: (id) => {
-    select(id)
-    void nextTick(() => goTo('projects'))
+    void navigateTo(localePath({ name: 'projects-id', params: { id } }))
   },
-  closeProject: clearProject,
   setLocale: (locale) => {
     void setLocale(locale).then(() => print(t('terminal.langSet'), 'muted'))
   },
@@ -99,27 +99,6 @@ function submit() {
   const command = value.value
   value.value = ''
   if (command.trim()) execute(command)
-}
-
-function sleep(ms: number) {
-  return new Promise<void>(resolve => setTimeout(resolve, ms))
-}
-
-// First visit: the window opens and types its own first command.
-async function bootSequence() {
-  open()
-  await nextTick()
-  input.value?.focus({ preventScroll: true })
-  const command = 'help'
-  if (!reduced.value) {
-    for (let i = 1; i <= command.length; i++) {
-      value.value = command.slice(0, i)
-      await sleep(120)
-    }
-    await sleep(250)
-  }
-  value.value = ''
-  execute(command)
 }
 
 function onInputKeydown(event: KeyboardEvent) {
@@ -190,11 +169,16 @@ function onBarPointerUp() {
 /* Avoidance: text that would run under the window gets right padding so it re-wraps. */
 let frame = 0
 let pulseUntil = 0
+let moving = false
+let settleTimer: ReturnType<typeof setTimeout> | undefined
 
 function applyAvoidance() {
   const box = visible.value ? term.value?.getBoundingClientRect() : undefined
   for (const el of document.querySelectorAll<HTMLElement>('.avoid')) {
-    const padding = box && el.offsetParent !== null ? computeAvoidPadding(el.getBoundingClientRect(), box) : 0
+    const block = el.getBoundingClientRect()
+    // Resizing a block already scrolled past would shift the text being read; it is updated once back in view.
+    if (el.offsetParent !== null && block.bottom < NAV_HEIGHT_PX) continue
+    const padding = box && el.offsetParent !== null ? computeAvoidPadding(block, box) : 0
     const next = padding > 0 ? `${Math.round(padding)}px` : ''
     if (el.style.paddingRight !== next) el.style.paddingRight = next
   }
@@ -204,7 +188,7 @@ function schedule() {
   if (frame) return
   frame = requestAnimationFrame(() => {
     frame = 0
-    applyAvoidance()
+    if (!moving) applyAvoidance()
     // Keep measuring while the window or the content is still animating.
     if (performance.now() < pulseUntil) schedule()
   })
@@ -215,13 +199,34 @@ function pulse(durationMs = 650) {
   schedule()
 }
 
+// Padding changes block heights: applied mid-scroll, it would move the section being scrolled to.
+function pulseWhenSettled() {
+  moving = true
+  clearTimeout(settleTimer)
+  settleTimer = setTimeout(() => {
+    moving = false
+    pulse()
+  }, SCROLL_SETTLE_MS)
+}
+
 function updateViewport() {
   viewport.value = { width: window.innerWidth, height: window.innerHeight }
 }
 
 watch([visible, rect], () => pulse())
 watch(visible, async (isVisible) => {
-  if (!isVisible) return
+  const focused = document.activeElement
+  if (!isVisible) {
+    // Closed with the shortcut while reading the page: the focus is already in the right place.
+    if (focused !== document.body && !term.value?.contains(focused)) return
+    await nextTick()
+    const target = opener instanceof HTMLElement && opener.isConnected ? opener : launcher.value
+    target?.focus({ preventScroll: true })
+    return
+  }
+  opener = focused === document.body ? null : focused
+  // An empty window gives no clue about what to type.
+  if (!entries.value.length) runCommand('help', context.value)
   await nextTick()
   input.value?.focus({ preventScroll: true })
 })
@@ -229,21 +234,19 @@ watch(visible, async (isVisible) => {
 onMounted(() => {
   updateViewport()
   window.addEventListener('resize', updateViewport)
-  window.addEventListener('scroll', schedule, { passive: true })
+  window.addEventListener('scroll', pulseWhenSettled, { passive: true })
   window.addEventListener('keydown', onGlobalKeydown)
 
-  // Content changes (project detail, language switch) move blocks under the window.
-  const main = document.querySelector('main')
-  const observer = new MutationObserver(() => pulse())
-  if (main) observer.observe(main, { childList: true, subtree: true })
-
-  const bootTimer = mobile.value ? undefined : setTimeout(bootSequence, AUTO_OPEN_DELAY_MS)
+  // Page and language changes move blocks under the window. A page change may also scroll to a section.
+  const page = document.getElementById('page')
+  const observer = new MutationObserver(pulseWhenSettled)
+  if (page) observer.observe(page, { childList: true, subtree: true })
 
   onBeforeUnmount(() => {
-    clearTimeout(bootTimer)
     observer.disconnect()
     window.removeEventListener('resize', updateViewport)
-    window.removeEventListener('scroll', schedule)
+    clearTimeout(settleTimer)
+    window.removeEventListener('scroll', pulseWhenSettled)
     window.removeEventListener('keydown', onGlobalKeydown)
     for (const el of document.querySelectorAll<HTMLElement>('.avoid')) el.style.paddingRight = ''
   })
@@ -252,8 +255,8 @@ onMounted(() => {
 
 <template>
   <div>
-    <button v-if="!visible && !mobile" class="launcher" type="button" aria-controls="terminal" @click="open">
-      <span class="ping" />&gt;_ terminal
+    <button v-if="!visible && !mobile" ref="launcher" class="launcher" type="button" aria-controls="terminal" @click="open">
+      &gt;_ terminal
     </button>
 
     <div
@@ -286,6 +289,7 @@ onMounted(() => {
             <template v-if="typeof part === 'string'">
               {{ part }}
             </template>
+            <a v-else-if="'href' in part" class="cmd-link" :href="part.href" target="_blank" rel="noopener">{{ part.label }}</a>
             <button v-else class="cmd-link" type="button" @click="execute(part.command)">
               {{ part.label }}
             </button>

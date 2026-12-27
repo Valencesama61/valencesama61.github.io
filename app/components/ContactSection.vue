@@ -7,35 +7,34 @@ const cv = useCv()
 <template>
   <section id="contact" class="block">
     <div class="wrap">
-      <p class="label avoid">
-        {{ $t('contact.label') }}
-      </p>
-      <h2 class="avoid">
+      <h2 v-reveal class="avoid">
         {{ $t('contact.title') }}
       </h2>
-      <p class="lead avoid">
+      <p v-reveal class="lead avoid">
         {{ $t('contact.lead') }}
       </p>
-      <div class="avoid">
-          <div class="info">
-            <div>
-              <small>Email</small><a :href="`mailto:${profile.email}`">{{ profile.email }}</a>
-            </div>
-            <div>
-              <small>{{ $t('contact.location') }}</small><span>{{ profile.location }}</span>
-            </div>
-            <div>
-              <small>GitHub</small><a :href="profile.githubUrl" target="_blank" rel="noopener">{{ profile.github }}</a>
-            </div>
-            <div>
-              <small>LinkedIn</small><a :href="profile.linkedinUrl" target="_blank" rel="noopener">linkedin.com/in/valence-odounbourou</a>
-            </div>
-          </div>
-          <div class="row">
-            <a class="btn main" :href="`mailto:${profile.email}`">{{ $t('contact.writeMe') }}</a>
-            <a class="btn" :href="cv.path" :download="cv.fileName">{{ $t('hero.downloadCv') }}</a>
-          </div>
+      <dl v-reveal class="rows">
+        <div class="split avoid">
+          <dt>Email</dt>
+          <dd><a :href="`mailto:${profile.email}`">{{ profile.email }}</a></dd>
         </div>
+        <div class="split avoid">
+          <dt>{{ $t('contact.location') }}</dt>
+          <dd>{{ profile.location }}</dd>
+        </div>
+        <div class="split avoid">
+          <dt>GitHub</dt>
+          <dd><a :href="profile.githubUrl" target="_blank" rel="noopener">{{ profile.github }}</a></dd>
+        </div>
+        <div class="split avoid">
+          <dt>LinkedIn</dt>
+          <dd><a :href="profile.linkedinUrl" target="_blank" rel="noopener">linkedin.com/in/valence-odounbourou</a></dd>
+        </div>
+      </dl>
+      <div v-reveal class="row avoid">
+        <a class="btn main" :href="`mailto:${profile.email}`">{{ $t('contact.writeMe') }}</a>
+        <a class="btn" :href="cv.path" :download="cv.fileName">{{ $t('hero.downloadCv') }}</a>
+      </div>
     </div>
   </section>
 </template>

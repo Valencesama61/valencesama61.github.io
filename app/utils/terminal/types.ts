@@ -5,13 +5,16 @@ export type Tone = 'text' | 'echo' | 'muted'
 export type Locale = 'fr' | 'en'
 export type SectionId = 'top' | 'experience' | 'projects' | 'skills' | 'about' | 'contact'
 
-// A log line is made of plain strings and clickable commands.
-export type LogPart = string | { label: string, command: string }
+// A log line is made of plain strings, clickable commands and external links.
+export type LogPart = string | { label: string, command: string } | { label: string, href: string }
 
 export interface TerminalProject {
   id: string
   name: string
   tags: readonly string[]
+  // Public demo or repository.
+  url?: string
+  hasPage: boolean
 }
 
 export interface TerminalSkillGroup {
@@ -27,7 +30,6 @@ export interface TerminalContext {
   print: (parts: LogPart | LogPart[], tone?: Tone) => void
   goto: (section: SectionId) => void
   openProject: (id: string) => void
-  closeProject: () => void
   setLocale: (locale: Locale) => void
   downloadCv: () => void
   move: (corner: Corner) => void
