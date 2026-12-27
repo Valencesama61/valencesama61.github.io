@@ -36,11 +36,13 @@ onMounted(() => {
           :href="`#${id}`"
           :class="{ active: active === id }"
         >{{ $t(`nav.${id}`) }}</a>
+      </nav>
+      <div class="nav-actions">
         <LocaleSwitcher />
         <button class="term-btn only-desktop" type="button" aria-controls="terminal" @click="open">
           {{ $t('nav.terminal') }}
         </button>
-      </nav>
+      </div>
     </div>
   </header>
 </template>
